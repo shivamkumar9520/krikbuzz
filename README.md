@@ -16,3 +16,9 @@ Set `DATABASE_URL`, `JWT_SECRET`, `GROQ_API_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD
 
 ## Limits
 Single instance. All balls are cached in memory. AI commentary is throttled for free-tier limits, so some balls keep the template line.
+
+## Live demo
+https://krikbuzz-bfh7.onrender.com
+
+## Tests
+Set BASE_URL to the server address, then run: node --test
