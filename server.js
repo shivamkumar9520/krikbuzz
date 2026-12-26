@@ -117,7 +117,7 @@ async function commentate(b) {
   lastAI = Date.now();
   try {
     const data = { batter: b.batter, bowler: b.bowler, runsOffBat: b.batRuns, extra: b.extra, wicket: b.wicket };
-    const line = (await llm('Write one short, lively cricket commentary line using ONLY this ball data. Invent no numbers, shot direction or facts.', JSON.stringify(data))).split('\n')[0].slice(0, 160);
+    const line = (await llm('Write one short, lively cricket commentary line using ONLY this ball data. Invent no numbers, shot direction or facts. Never say where the ball went or how the shot was played.', JSON.stringify(data))).split('\n')[0].slice(0, 160);
     b.commentary = line;
     await q('update balls set data=$2 where seq=$1', [b.seq, b]);
     send({ type: 'commentary', seq: b.seq, text: line });
@@ -269,4 +269,5 @@ app.use((err, req, res, next) => {
   const tick = () => bowl().catch(() => {}).finally(() => setTimeout(tick, 2500));
   tick();
 })();
+
 
